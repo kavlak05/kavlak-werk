@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Kavlak Werk — SPS/PLC, Automatisierung, Schaltgeräte, Netzteile, Sensoren und Schaltschrankzubehör. IBAN, Payoneer, PayPal und WhatsApp." />
+  <meta property="og:title" content="Kavlak Werk — Automatisierung & Schalttechnik" />
+  <meta property="og:description" content="SPS/PLC, Automatisierung, Schaltgeräte und Zubehör direkt bestellen." />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Kavlak Werk — Automatisierung & Schalttechnik</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-2: #eef2f7;
+      --text: #0f172a;
+      --muted: #5b687c;
+      --primary: #0f62fe;
+      --primary-dark: #0043ce;
+      --accent: #16a34a;
+      --warn: #d97706;
+      --danger: #dc2626;
+      --border: #dce3ec;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 86px;
+      line-height: 1.45;
+    }
+
+    input, select, textarea, button { font-family: inherit; font-size: 16px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+
+    .topbar-row {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+    }
+
+    .top-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+
+    .pill-btn {
+      min-height: 38px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .pill-btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 14px; }
+
+    .search-bar { display: flex; gap: 8px; margin-bottom: 12px; }
+
+    .search-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0 10px;
+      min-height: 46px;
+    }
+
+    .search-box input { flex: 1; border: 0; background: transparent; outline: none; padding: 8px; font-size: 15px; }
+
+    .icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .cat-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; scrollbar-width: none; }
+    .cat-scroll::-webkit-scrollbar { display: none; }
+
+    .cat-chip {
+      white-space: nowrap;
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cat-chip.active { background: var(--text); color: #fff; border-color: var(--text); }
+
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (min-width: 768px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-img-wrap { position: relative; aspect-ratio: 1 / 1; background: var(--surface-2); overflow: hidden; }
+    .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .badge-stock {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(220, 38, 38, 0.92);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .fav-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 0;
+      background: rgba(255, 255, 255, 0.92);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .card-body { padding: 10px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .card-title { font-weight: 700; font-size: 14px; margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-desc { font-size: 12px; color: var(--muted); margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-price { font-weight: 800; font-size: 16px; color: var(--primary-dark); margin-top: auto; }
+    .card-actions { display: grid; grid-template-columns: 1fr auto auto; gap: 6px; margin-top: 4px; }
+
+    .btn {
+      min-height: 40px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn.success { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.warn { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+    .btn.ghost { background: var(--surface-2); }
+    .btn.sm { min-height: 36px; padding: 6px 10px; font-size: 12px; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .panel h2, .panel h3 { margin: 0 0 12px; font-size: 18px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+    .input, .select, .textarea { width: 100%; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; background: var(--surface); color: var(--text); }
+    .textarea { min-height: 84px; resize: vertical; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .preview-box {
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      background: var(--surface-2);
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .preview-box img { max-height: 220px; max-width: 100%; border-radius: 10px; object-fit: cover; }
+
+    .info-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .cart-item { display: flex; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .cart-item img { width: 60px; height: 60px; border-radius: 10px; object-fit: cover; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: rgba(255, 255, 255, 0.97);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px env(safe-area-inset-bottom);
+    }
+
+    .nav-item {
+      border: 0;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .nav-item.active { color: var(--primary); }
+
+    .nav-badge {
+      position: absolute;
+      top: 2px;
+      right: 18%;
+      background: var(--danger);
+      color: #fff;
+      font-size: 10px;
+      min-width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      padding: 0 4px;
+    }
+
+    .ai-fab {
+      position: fixed;
+      right: 14px;
+      bottom: 78px;
+      z-index: 50;
+      min-height: 48px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 0;
+      background: linear-gradient(135deg, var(--primary), #4f46e5);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      box-shadow: 0 10px 24px rgba(15, 98, 254, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open { display: flex; }
+    @media (min-width: 640px) { .modal-backdrop { align-items: center; padding: 16px; } }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 540px;
+      max-height: 86vh;
+      background: var(--surface);
+      border-radius: 20px 20px 0 0;
+      padding: 16px;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    @media (min-width: 640px) { .modal-sheet { border-radius: 20px; } }
+
+    .chat-log {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 280px;
+      overflow-y: auto;
+      margin-bottom: 10px;
+      padding: 8px;
+      background: var(--surface-2);
+      border-radius: 12px;
+    }
+
+    .msg { padding: 9px 12px; border-radius: 12px; font-size: 13px; max-width: 85%; white-space: pre-line; }
+    .msg.user { align-self: flex-end; background: var(--primary); color: #fff; }
+    .msg.bot { align-self: flex-start; background: #fff; border: 1px solid var(--border); }
+
+    .toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      background: var(--text);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+      white-space: nowrap;
+    }
+
+    .toast.show { display: block; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand" onclick="switchTab('shop')">
+        <div class="brand-badge">KW</div>
+        <span data-i18n="brandName">Kavlak Werk</span>
+      </div>
+      <div class="top-controls">
+        <select id="currencySelect" class="pill-btn" aria-label="Currency">
+          <option value="EUR">€ EUR</option>
+          <option value="TRY">₺ TRY</option>
+          <option value="USD">$ USD</option>
+        </select>
+        <button class="pill-btn" onclick="openLangModal()">🌐 <span id="currentLangLabel">DE</span></button>
+        <button class="pill-btn primary" onclick="switchTab('upload')">+ <span data-i18n="quickList">Einstellen</span></button>
+      </div>
+    </div>
+  </header>
+
+  <div id="toast" class="toast"></div>
+
+  <main class="container">
+    <section id="tab-shop">
+      <div class="search-bar">
+        <div class="search-box">
+          <span>🔍</span>
+          <input id="searchInput" type="text" data-i18n-placeholder="searchPlaceholder" placeholder="SPS, Schütz, Netzteil, Sensor..." oninput="renderProducts()" />
+        </div>
+        <button class="icon-btn" onclick="startVoiceSearch()" aria-label="Voice search">🎤</button>
+      </div>
+
+      <div class="cat-scroll" id="categoryChips"></div>
+      <div class="grid" id="productGrid"></div>
+    </section>
+
+    <section id="tab-upload" class="hidden">
+      <div class="panel">
+        <h2 data-i18n="fastUploadTitle">📸 Schnelles Einstellen per Handy</h2>
+        <p style="font-size:13px;color:var(--muted);margin-top:-6px" data-i18n="fastUploadDesc">
+          Foto aufnehmen, Preis & Beschreibung eingeben und sofort veröffentlichen.
+        </p>
+
+        <div class="row-2" style="margin-bottom:10px">
+          <label class="btn primary" style="cursor:pointer">
+            📷 <span data-i18n="takePhoto">Kamera</span>
+            <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleImageUpload(event)" />
+          </label>
+          <label class="btn ghost" style="cursor:pointer">
+            🖼️ <span data-i18n="pickGallery">Galerie</span>
+            <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event)" />
+          </label>
+        </div>
+
+        <div class="preview-box" id="uploadPreviewBox">
+          <span style="font-size:13px;color:var(--muted)" data-i18n="noPhotoYet">Noch kein Foto ausgewählt</span>
+        </div>
+
+        <div class="form-group">
+          <label data-i18n="productTitle">Produkttitel / Modell</label>
+          <input id="upTitle" class="input" type="text" maxlength="120" />
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label data-i18n="priceBase">Basispreis (€ EUR)</label>
+            <input id="upPrice" class="input" type="number" min="0.5" max="1000000" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label data-i18n="stockQty">Lagerbestand</label>
+            <input id="upStock" class="input" type="number" min="1" max="10000" value="1" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label data-i18n="category">Kategorie</label>
+            <select id="upCategory" class="select">
+              <option value="SPS & Automatisierung">SPS & Automatisierung</option>
+              <option value="Schalt & Stromversorgung">Schalt & Stromversorgung</option>
+              <option value="Sensoren & Relais">Sensoren & Relais</option>
+              <option value="Kabel & Schaltschrank">Kabel & Schaltschrank</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>&nbsp;</label>
+            <button type="button" class="btn warn" style="width:100%" onclick="aiSuggestCategoryAndPrice()">
+              ✨ <span data-i18n="aiCatPrice">KI Kategorie & Preis</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label data-i18n="description">Beschreibung</label>
+          <textarea id="upDesc" class="textarea" maxlength="600"></textarea>
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+            <button type="button" class="btn ghost sm" onclick="aiWriteDescription()">🤖 <span data-i18n="aiWriteDesc">KI Text erstellen</span></button>
+            <button type="button" class="btn ghost sm" onclick="startVoiceDictation('upDesc')">🎙️ <span data-i18n="voiceDictate">Spracheingabe</span></button>
+          </div>
+        </div>
+
+        <button type="button" class="btn success" style="width:100%;min-height:46px" onclick="publishProduct()">
+          🚀 <span data-i18n="publishNow">Sofort Veröffentlichen</span>
+        </button>
+      </div>
+
+      <div class="panel">
+        <h3 data-i18n="sellerPaymentSettings">💳 Verkäufer-Zahlungsdaten (IBAN / Payoneer / PayPal)</h3>
+        <div class="form-group">
+          <label>IBAN</label>
+          <input id="setIban" class="input" type="text" maxlength="64" />
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label>Payoneer</label>
+            <input id="setPayoneer" class="input" type="text" maxlength="120" />
+          </div>
+          <div class="form-group">
+            <label>PayPal</label>
+            <input id="setPayPal" class="input" type="text" maxlength="120" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label>WhatsApp (49... / 90...)</label>
+            <input id="setWhatsapp" class="input" type="text" maxlength="20" />
+          </div>
+          <div class="form-group">
+            <label data-i18n="couponLabel">Rabattcode (10%)</label>
+            <input id="setCoupon" class="input" type="text" maxlength="30" />
+          </div>
+        </div>
+        <button type="button" class="btn primary" style="width:100%" onclick="saveSellerSettings()">
+          💾 <span data-i18n="saveSettings">Einstellungen Speichern</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="tab-favs" class="hidden">
+      <div class="panel">
+        <h2 data-i18n="favoritesTitle">❤️ Meine Favoriten</h2>
+        <div id="favList" class="grid"></div>
+      </div>
+    </section>
+
+    <section id="tab-cart" class="hidden">
+      <div class="panel">
+        <h2 data-i18n="cartTitle">🛒 Warenkorb</h2>
+        <div id="cartItems"></div>
+
+        <div style="margin-top:12px" class="row-2">
+          <input id="couponInput" class="input" type="text" maxlength="30" data-i18n-placeholder="couponPlaceholder" placeholder="WERK10" />
+          <button class="btn ghost" onclick="applyCoupon()" data-i18n="applyCoupon">Anwenden</button>
+        </div>
+
+        <div id="cartSummary" style="margin-top:12px;font-weight:700;font-size:15px"></div>
+      </div>
+
+      <div class="panel">
+        <h3 data-i18n="checkoutTitle">📍 Lieferung, Standort & Zahlung</h3>
+
+        <div class="form-group">
+          <label data-i18n="customerName">Name & Telefon</label>
+          <input id="custName" class="input" type="text" maxlength="100" />
+        </div>
+
+        <div class="form-group">
+          <label data-i18n="deliveryMethod">Lieferoption</label>
+          <select id="deliveryMethod" class="select">
+            <option value="cargo" data-i18n="deliveryCargo">📦 Versand per Paket</option>
+            <option value="pickup" data-i18n="deliveryPickup">🤝 Abholung vor Ort</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label data-i18n="addressLabel">Adresse / GPS-Standort</label>
+          <div style="display:flex;gap:8px;margin-bottom:8px">
+            <button type="button" class="btn primary sm" onclick="fetchGpsLocation()">
+              📡 <span data-i18n="getGps">Standort abrufen (GPS)</span>
+            </button>
+          </div>
+          <textarea id="custAddress" class="textarea" maxlength="400"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label data-i18n="paymentMethod">Zahlungsmethode</label>
+          <select id="paymentMethod" class="select" onchange="renderPaymentInfo()">
+            <option value="IBAN">🏦 IBAN</option>
+            <option value="Payoneer">💳 Payoneer</option>
+            <option value="PayPal">🅿️ PayPal</option>
+          </select>
+        </div>
+
+        <div id="paymentInfoBox" class="info-box"></div>
+
+        <div class="form-group">
+          <label data-i18n="receiptLabel">Belegfoto oder Referenz</label>
+          <input id="payRef" class="input" type="text" maxlength="80" style="margin-bottom:8px" />
+          <label class="btn ghost sm" style="cursor:pointer;display:inline-flex">
+            🧾 <span data-i18n="uploadReceipt">Beleg hochladen</span>
+            <input type="file" accept="image/*" class="hidden" onchange="handleReceiptUpload(event)" />
+          </label>
+          <span id="receiptStatus" style="font-size:12px;color:var(--muted);margin-left:8px"></span>
+        </div>
+
+        <button type="button" class="btn success" style="width:100%;min-height:46px" onclick="completeOrder(true)">
+          ✅ <span data-i18n="completeAndWhatsapp">Bestellen & per WhatsApp senden</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="tab-orders" class="hidden">
+      <div class="panel">
+        <h2 data-i18n="ordersTitle">📦 Meine Bestellungen</h2>
+        <div id="ordersList"></div>
+      </div>
+    </section>
+  </main>
+
+  <button class="ai-fab" onclick="openAiModal()">🤖 <span data-i18n="aiAssistant">KI-Hilfe</span></button>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" id="nav-shop" onclick="switchTab('shop')">
+      <span>🛍️</span>
+      <span data-i18n="navShop">Shop</span>
+    </button>
+    <button class="nav-item" id="nav-favs" onclick="switchTab('favs')">
+      <span>❤️</span>
+      <span data-i18n="navFavs">Favoriten</span>
+    </button>
+    <button class="nav-item" id="nav-upload" onclick="switchTab('upload')">
+      <span>📸</span>
+      <span data-i18n="navUpload">Einstellen</span>
+    </button>
+    <button class="nav-item" id="nav-cart" onclick="switchTab('cart')">
+      <span class="nav-badge" id="cartBadge">0</span>
+      <span>🛒</span>
+      <span data-i18n="navCart">Warenkorb</span>
+    </button>
+    <button class="nav-item" id="nav-orders" onclick="switchTab('orders')">
+      <span>📦</span>
+      <span data-i18n="navOrders">Bestellt</span>
+    </button>
+  </nav>
+
+  <div id="langModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'langModal')">
+    <div class="modal-sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <h3 style="margin:0" data-i18n="selectLangTitle">🌐 Sprache wählen / Dil Seçin</h3>
+        <button class="btn sm ghost" onclick="closeModal('langModal')">✕</button>
+      </div>
+      <div id="langGrid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px"></div>
+    </div>
+  </div>
+
+  <div id="aiModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'aiModal')">
+    <div class="modal-sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <h3 style="margin:0" data-i18n="aiModalTitle">🤖 Intelligenter KI-Assistent</h3>
+        <button class="btn sm ghost" onclick="closeModal('aiModal')">✕</button>
+      </div>
+      <div class="chat-log" id="aiChatLog"></div>
+      <div style="display:flex;gap:8px">
+        <input id="aiQuestionInput" class="input" type="text" maxlength="250" data-i18n-placeholder="aiInputPlaceholder" onkeydown="if(event.key==='Enter') askAiAssistant()" />
+        <button class="btn primary" onclick="askAiAssistant()" data-i18n="sendBtn">Senden</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="offerModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'offerModal')">
+    <div class="modal-sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <h3 style="margin:0" data-i18n="offerTitle">💬 Preisvorschlag senden</h3>
+        <button class="btn sm ghost" onclick="closeModal('offerModal')">✕</button>
+      </div>
+      <p id="offerProductName" style="font-weight:700;margin:0 0 8px"></p>
+      <div class="form-group">
+        <label data-i18n="offerAmountLabel">Angebotspreis (€ EUR)</label>
+        <input id="offerAmount" class="input" type="number" min="0.5" max="1000000" step="0.01" />
+      </div>
+      <button class="btn success" style="width:100%" onclick="sendOfferWhatsapp()" data-i18n="sendOfferBtn">📲 Angebot per WhatsApp senden</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'kavlak_werk_v1';
+
+    const LANGUAGES = [
+      { code: 'de', label: 'Deutsch', rtl: false },
+      { code: 'tr', label: 'Türkçe', rtl: false },
+      { code: 'en', label: 'English', rtl: false },
+      { code: 'fr', label: 'Français', rtl: false },
+      { code: 'es', label: 'Español', rtl: false },
+      { code: 'nl', label: 'Nederlands', rtl: false },
+      { code: 'it', label: 'Italiano', rtl: false },
+      { code: 'ar', label: 'العربية', rtl: true },
+      { code: 'fa', label: 'فارسی', rtl: true },
+      { code: 'ru', label: 'Русский', rtl: false },
+      { code: 'az', label: 'Azərbaycanca', rtl: false },
+      { code: 'uk', label: 'Українська', rtl: false },
+      { code: 'pt', label: 'Português', rtl: false },
+      { code: 'pl', label: 'Polski', rtl: false },
+      { code: 'ro', label: 'Română', rtl: false },
+      { code: 'el', label: 'Ελληνικά', rtl: false },
+      { code: 'sv', label: 'Svenska', rtl: false },
+      { code: 'zh', label: '中文', rtl: false },
+      { code: 'ja', label: '日本語', rtl: false },
+      { code: 'ko', label: '한국어', rtl: false }
+    ];
+
+    const I18N = {
+      de: {
+        brandName: 'Kavlak Werk',
+        quickList: 'Einstellen',
+        searchPlaceholder: 'SPS, Schütz, Netzteil, Sensor...',
+        fastUploadTitle: '📸 Schnelles Einstellen per Handy',
+        fastUploadDesc: 'Foto aufnehmen, Preis & Beschreibung eingeben und sofort veröffentlichen.',
+        takePhoto: 'Kamera',
+        pickGallery: 'Galerie',
+        noPhotoYet: 'Noch kein Foto ausgewählt',
+        productTitle: 'Produkttitel / Modell',
+        priceBase: 'Basispreis (€ EUR)',
+        stockQty: 'Lagerbestand',
+        category: 'Kategorie',
+        aiCatPrice: 'KI Kategorie & Preis',
+        description: 'Beschreibung',
+        aiWriteDesc: 'KI Text erstellen',
+        voiceDictate: 'Spracheingabe',
+        publishNow: 'Sofort Veröffentlichen',
+        sellerPaymentSettings: '💳 Verkäufer-Zahlungsdaten (IBAN / Payoneer / PayPal)',
+        couponLabel: 'Rabattcode (10%)',
+        saveSettings: 'Einstellungen Speichern',
+        favoritesTitle: '❤️ Meine Favoriten',
+        emptyFavs: 'Noch keine Favoriten.',
+        cartTitle: '🛒 Warenkorb',
+        emptyCart: 'Ihr Warenkorb ist leer.',
+        couponPlaceholder: 'WERK10',
+        applyCoupon: 'Anwenden',
+        subtotal: 'Zwischensumme',
+        discount10: 'Rabatt (10%)',
+        totalLabel: 'Gesamt',
+        checkoutTitle: '📍 Lieferung, Standort & Zahlung',
+        customerName: 'Name & Telefon',
+        deliveryMethod: 'Lieferoption',
+        deliveryCargo: '📦 Versand per Paket',
+        deliveryPickup: '🤝 Abholung vor Ort',
+        addressLabel: 'Adresse / GPS-Standort',
+        getGps: 'Standort abrufen (GPS)',
+        paymentMethod: 'Zahlungsmethode',
+        receiptLabel: 'Belegfoto oder Referenz',
+        uploadReceipt: 'Beleg hochladen',
+        receiptAdded: 'Beleg hinzugefügt ✓',
+        completeAndWhatsapp: 'Bestellen & per WhatsApp senden',
+        ordersTitle: '📦 Meine Bestellungen',
+        emptyOrders: 'Noch keine Bestellungen.',
+        aiAssistant: 'KI-Hilfe',
+        aiModalTitle: '🤖 Intelligenter KI-Assistent',
+        aiWelcome: 'Willkommen bei Kavlak Werk! Fragen Sie nach SPS, Schütz, Netzteil oder Sensor (z. B. "Was kostet SPS?"), Lagerbestand, Versand oder Zahlung.',
+        aiInputPlaceholder: 'z. B. Was kostet SPS?',
+        sendBtn: 'Senden',
+        selectLangTitle: '🌐 Sprache wählen / Dil Seçin',
+        offerTitle: '💬 Preisvorschlag senden',
+        offerAmountLabel: 'Angebotspreis (€ EUR)',
+        sendOfferBtn: '📲 Angebot per WhatsApp senden',
+        navShop: 'Shop',
+        navFavs: 'Favoriten',
+        navUpload: 'Einstellen',
+        navCart: 'Warenkorb',
+        navOrders: 'Bestellt',
+        addToCart: 'In den Warenkorb',
+        lastOne: 'Nur noch 1',
+        noProducts: 'Keine Produkte gefunden.',
+        copyBtn: 'Kopieren',
+        copiedToast: 'Kopiert',
+        catAll: 'Alle',
+        catSps: 'SPS & Automatisierung',
+        catSwitch: 'Schalt & Stromversorgung',
+        catSensor: 'Sensoren & Relais',
+        catPanel: 'Kabel & Schaltschrank'
+      },
+      tr: {
+        brandName: 'Kavlak Werk',
+        quickList: 'Hızlı Yükle',
+        searchPlaceholder: 'SPS/PLC, kontaktör, güç kaynağı, sensör...',
+        fastUploadTitle: '📸 Cep Telefonundan Hızlı Ürün Yükle',
+        fastUploadDesc: 'Fotoğraf çek veya seç, fiyatı ve açıklamayı yaz, tek tıkla yayına al.',
+        takePhoto: 'Kamera ile Çek',
+        pickGallery: 'Galeriden Seç',
+        noPhotoYet: 'Henüz fotoğraf seçilmedi',
+        productTitle: 'Ürün Başlığı / Model',
+        priceBase: 'Baz Fiyat (€ EUR)',
+        stockQty: 'Stok Adedi',
+        category: 'Kategori',
+        aiCatPrice: 'AI Kategori & Fiyat',
+        description: 'Açıklama',
+        aiWriteDesc: 'AI Açıklama Yaz',
+        voiceDictate: 'Sesli Yazdır',
+        publishNow: 'Hemen Satışa Sun',
+        sellerPaymentSettings: '💳 Satıcı Ödeme Bilgileri (IBAN / Payoneer / PayPal)',
+        couponLabel: 'İndirim Kuponu (%10)',
+        saveSettings: 'Ayarları Kaydet',
+        favoritesTitle: '❤️ Favori Ürünlerim',
+        emptyFavs: 'Henüz favori ürün yok.',
+        cartTitle: '🛒 Sepetim',
+        emptyCart: 'Sepetiniz boş.',
+        couponPlaceholder: 'WERK10',
+        applyCoupon: 'Uygula',
+        subtotal: 'Ara Toplam',
+        discount10: 'İndirim (%10)',
+        totalLabel: 'Toplam',
+        checkoutTitle: '📍 Teslimat, Konum & Ödeme',
+        customerName: 'Ad Soyad & Telefon',
+        deliveryMethod: 'Teslimat Seçeneği',
+        deliveryCargo: '📦 Kargo ile Gönderim',
+        deliveryPickup: '🤝 Elden Teslim / Konumdan Alım',
+        addressLabel: 'Açık Adres / GPS Konumu',
+        getGps: 'Mevcut Konumumu Al (GPS)',
+        paymentMethod: 'Ödeme Yöntemi',
+        receiptLabel: 'Dekont Fotoğrafı veya İşlem Referansı',
+        uploadReceipt: 'Dekont Fotoğrafı Ekle',
+        receiptAdded: 'Dekont eklendi ✓',
+        completeAndWhatsapp: 'Siparişi Tamamla & WhatsApp’a Gönder',
+        ordersTitle: '📦 Siparişlerim',
+        emptyOrders: 'Henüz sipariş yok.',
+        aiAssistant: 'AI Asistan',
+        aiModalTitle: '🤖 Akıllı AI Asistan',
+        aiWelcome: 'Kavlak Werk’e hoş geldiniz! SPS/PLC, kontaktör, güç kaynağı veya sensör fiyatlarını (ör. "SPS ne kadar?"), stok, teslimat veya ödeme yöntemlerini sorabilirsiniz.',
+        aiInputPlaceholder: 'Örn: SPS ne kadar?',
+        sendBtn: 'Gönder',
+        selectLangTitle: '🌐 Dil Seçin / Sprache wählen',
+        offerTitle: '💬 Teklif Ver',
+        offerAmountLabel: 'Teklif Tutarı (€ EUR)',
+        sendOfferBtn: '📲 WhatsApp ile Teklif Gönder',
+        navShop: 'Mağaza',
+        navFavs: 'Favori',
+        navUpload: 'Yükle',
+        navCart: 'Sepet',
+        navOrders: 'Sipariş',
+        addToCart: 'Sepete Ekle',
+        lastOne: 'Son 1 Ürün',
+        noProducts: 'Ürün bulunamadı.',
+        copyBtn: 'Kopyala',
+        copiedToast: 'Kopyalandı',
+        catAll: 'Tümü',
+        catSps: 'SPS & Otomasyon',
+        catSwitch: 'Şalt & Güç Kaynağı',
+        catSensor: 'Sensör & Röle',
+        catPanel: 'Kablo & Pano'
+      },
+      en: {
+        brandName: 'Kavlak Werk',
+        quickList: 'Quick List',
+        searchPlaceholder: 'PLC/SPS, contactor, PSU, sensor...',
+        fastUploadTitle: '📸 Fast Mobile Listing',
+        fastUploadDesc: 'Snap or pick a photo, set price and description, publish in one tap.',
+        takePhoto: 'Take Photo',
+        pickGallery: 'From Gallery',
+        noPhotoYet: 'No photo selected yet',
+        productTitle: 'Product Title / Model',
+        priceBase: 'Base Price (€ EUR)',
+        stockQty: 'Stock Qty',
+        category: 'Category',
+        aiCatPrice: 'AI Category & Price',
+        description: 'Description',
+        aiWriteDesc: 'AI Write Desc',
+        voiceDictate: 'Voice Dictate',
+        publishNow: 'Publish Now',
+        sellerPaymentSettings: '💳 Seller Payment Details (IBAN / Payoneer / PayPal)',
+        couponLabel: 'Discount Coupon (10%)',
+        saveSettings: 'Save Settings',
+        favoritesTitle: '❤️ My Favorites',
+        emptyFavs: 'No favorites yet.',
+        cartTitle: '🛒 Cart',
+        emptyCart: 'Your cart is empty.',
+        couponPlaceholder: 'WERK10',
+        applyCoupon: 'Apply',
+        subtotal: 'Subtotal',
+        discount10: 'Discount (10%)',
+        totalLabel: 'Total',
+        checkoutTitle: '📍 Delivery, Location & Payment',
+        customerName: 'Full Name & Phone',
+        deliveryMethod: 'Delivery Option',
+        deliveryCargo: '📦 Shipping',
+        deliveryPickup: '🤝 Local Pickup',
+        addressLabel: 'Address / GPS Location',
+        getGps: 'Get My Location (GPS)',
+        paymentMethod: 'Payment Method',
+        receiptLabel: 'Receipt Photo or Reference',
+        uploadReceipt: 'Attach Receipt',
+        receiptAdded: 'Receipt attached ✓',
+        completeAndWhatsapp: 'Complete Order & Send to WhatsApp',
+        ordersTitle: '📦 My Orders',
+        emptyOrders: 'No orders yet.',
+        aiAssistant: 'AI Help',
+        aiModalTitle: '🤖 Smart AI Assistant',
+        aiWelcome: 'Welcome to Kavlak Werk! Ask about PLC/SPS, contactor, PSU, or sensor prices (e.g. "how much is SPS?"), stock, delivery, or payments.',
+        aiInputPlaceholder: 'e.g. how much is SPS?',
+        sendBtn: 'Send',
+        selectLangTitle: '🌐 Select Language',
+        offerTitle: '💬 Make an Offer',
+        offerAmountLabel: 'Offer Amount (€ EUR)',
+        sendOfferBtn: '📲 Send Offer via WhatsApp',
+        navShop: 'Shop',
+        navFavs: 'Saved',
+        navUpload: 'List',
+        navCart: 'Cart',
+        navOrders: 'Orders',
+        addToCart: 'Add to Cart',
+        lastOne: 'Last 1 Left',
+        noProducts: 'No products found.',
+        copyBtn: 'Copy',
+        copiedToast: 'Copied',
+        catAll: 'All',
+        catSps: 'PLC/SPS & Automation',
+        catSwitch: 'Switchgear & PSU',
+        catSensor: 'Sensors & Relays',
+        catPanel: 'Cables & Panels'
+      }
+    };
+
+    const CATEGORIES = [
+      { key: 'Tümü', i18n: 'catAll' },
+      { key: 'SPS & Automatisierung', i18n: 'catSps' },
+      { key: 'Schalt & Stromversorgung', i18n: 'catSwitch' },
+      { key: 'Sensoren & Relais', i18n: 'catSensor' },
+      { key: 'Kabel & Schaltschrank', i18n: 'catPanel' }
+    ];
+
+    const RATES_FROM_EUR = { EUR: 1, TRY: 38.5, USD: 1.08 };
+    const SYMBOLS = { EUR: '€', TRY: '₺', USD: '$' };
+
+    function createPlaceholderSvg(label, bg = '#0f62fe') {
+      const safeLabel = String(label || 'Kavlak Werk').replace(/[<>&"']/g, '').slice(0, 14);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="100%" height="100%" fill="${bg}"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="25" font-weight="bold">${safeLabel}</text></svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    function isSafeImageSrc(src) {
+      if (typeof src !== 'string') return false;
+      return /^data:image\/(png|jpeg|jpg|webp|svg\+xml);base64,|^data:image\/svg\+xml;charset=utf-8,/i.test(src);
+    }
+
+    function sanitizePhone(raw) {
+      return String(raw || '').replace(/[^\d]/g, '').slice(0, 18);
+    }
+
+    const DEFAULT_STATE = {
+      lang: 'de',
+      currency: 'EUR',
+      category: 'Tümü',
+      products: [
+        {
+          id: 'p1',
+          title: 'SPS / PLC CPU Modul 24V DC',
+          priceEur: 145,
+          stock: 3,
+          category: 'SPS & Automatisierung',
+          desc: 'Kompaktes SPS/PLC Steuermodul für Schaltschrank und Automatisierung.',
+          img: createPlaceholderSvg('SPS / PLC', '#0f62fe')
+        },
+        {
+          id: 'p2',
+          title: '24V DC Hutschienen Netzteil 10A',
+          priceEur: 58,
+          stock: 6,
+          category: 'Schalt & Stromversorgung',
+          desc: 'Stabile 24V DC Stromversorgung für SPS, Sensoren und Relais.',
+          img: createPlaceholderSvg('24V Netzteil', '#16a34a')
+        },
+        {
+          id: 'p3',
+          title: 'Induktiver Sensor M18 NPN/PNP',
+          priceEur: 22,
+          stock: 1,
+          category: 'Sensoren & Relais',
+          desc: 'Berührungsloser Näherungssensor für Positionserkennung an Anlagen.',
+          img: createPlaceholderSvg('Sensor M18', '#d97706')
+        },
+        {
+          id: 'p4',
+          title: 'Hutschienen Relais & Reihenklemmen',
+          priceEur: 34,
+          stock: 4,
+          category: 'Kabel & Schaltschrank',
+          desc: 'Steuerrelais und Klemmen für übersichtliche Schaltschrankverdrahtung.',
+          img: createPlaceholderSvg('Relais & Klemme', '#4f46e5')
+        }
+      ],
+      cart: [],
+      favs: [],
+      orders: [],
+      couponApplied: false,
+      seller: {
+        iban: 'DE00 0000 0000 0000 0000 00',
+        payoneer: 'sales@kavlakwerk.com',
+        paypal: 'sales@kavlakwerk.com',
+        whatsapp: '491500000000',
+        coupon: 'WERK10'
+      }
+    };
+
+    function validateAndLoadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return structuredClone(DEFAULT_STATE);
+
+        const validLang = LANGUAGES.some(l => l.code === parsed.lang) ? parsed.lang : 'de';
+        const validCurr = ['EUR', 'TRY', 'USD'].includes(parsed.currency) ? parsed.currency : 'EUR';
+        const validCat = CATEGORIES.some(c => c.key === parsed.category) ? parsed.category : 'Tümü';
+
+        const products = Array.isArray(parsed.products) && parsed.products.length
+          ? parsed.products.slice(0, 200).map((p, idx) => ({
+              id: String(p.id || 'p-' + idx),
+              title: String(p.title || 'Artikel').slice(0, 120),
+              priceEur: Math.max(0.5, Math.min(1000000, Number(p.priceEur ?? p.priceTry) || 10)),
+              stock: Math.max(0, Math.min(10000, Math.floor(Number(p.stock) || 0))),
+              category: CATEGORIES.some(c => c.key === p.category && c.key !== 'Tümü') ? p.category : 'SPS & Automatisierung',
+              desc: String(p.desc || '').slice(0, 600),
+              img: isSafeImageSrc(p.img) ? p.img : createPlaceholderSvg('Kavlak Werk', '#0f62fe')
+            }))
+          : structuredClone(DEFAULT_STATE.products);
+
+        const validIds = new Set(products.map(p => p.id));
+        const cart = Array.isArray(parsed.cart)
+          ? parsed.cart
+              .filter(i => validIds.has(i.id) && Number(i.qty) > 0)
+              .map(i => ({ id: i.id, qty: Math.min(99, Math.floor(Number(i.qty))) }))
+          : [];
+
+        const favs = Array.isArray(parsed.favs)
+          ? parsed.favs.filter(id => validIds.has(id)).slice(0, 200)
+          : [];
+
+        const orders = Array.isArray(parsed.orders)
+          ? parsed.orders.slice(0, 100).map(o => ({
+              id: String(o.id || 'ORD-00000').slice(0, 20),
+              date: String(o.date || '').slice(0, 40),
+              name: String(o.name || '').slice(0, 100),
+              address: String(o.address || '').slice(0, 400),
+              delivery: String(o.delivery || '').slice(0, 80),
+              payment: ['IBAN', 'Payoneer', 'PayPal'].includes(o.payment) ? o.payment : 'IBAN',
+              ref: String(o.ref || '').slice(0, 80),
+              totalFormatted: String(o.totalFormatted || '').slice(0, 30),
+              summary: String(o.summary || '').slice(0, 1000)
+            }))
+          : [];
+
+        const s = parsed.seller && typeof parsed.seller === 'object' ? parsed.seller : {};
+        const seller = {
+          iban: String(s.iban || DEFAULT_STATE.seller.iban).slice(0, 64),
+          payoneer: String(s.payoneer || DEFAULT_STATE.seller.payoneer).slice(0, 120),
+          paypal: String(s.paypal || DEFAULT_STATE.seller.paypal).slice(0, 120),
+          whatsapp: sanitizePhone(s.whatsapp || DEFAULT_STATE.seller.whatsapp) || DEFAULT_STATE.seller.whatsapp,
+          coupon: String(s.coupon || DEFAULT_STATE.seller.coupon).toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 25) || 'WERK10'
+        };
+
+        return {
+          lang: validLang,
+          currency: validCurr,
+          category: validCat,
+          products,
+          cart,
+          favs,
+          orders,
+          couponApplied: Boolean(parsed.couponApplied),
+          seller
+        };
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    let state = validateAndLoadState();
+    let tempUploadImg = '';
+    let tempReceiptImg = '';
+    let activeOfferProduct = null;
+    let aiInitialized = false;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Speicher voll');
+      }
+    }
+
+    function t(key) {
+      const dict = I18N[state.lang] || I18N.de;
+      return dict[key] || I18N.de[key] || I18N.tr[key] || key;
+    }
+
+    function formatPrice(eurAmount) {
+      const rate = RATES_FROM_EUR[state.currency] || 1;
+      const val = (Math.max(0, Number(eurAmount) || 0) * rate).toFixed(state.currency === 'TRY' ? 0 : 2);
+      return `${SYMBOLS[state.currency]}${val}`;
+    }
+
+    function showToast(text) {
+      const el = document.getElementById('toast');
+      el.textContent = text;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+    }
+
+    function applyLanguage() {
+      const langObj = LANGUAGES.find(l => l.code === state.lang) || LANGUAGES[0];
+      document.documentElement.lang = langObj.code;
+      document.documentElement.dir = langObj.rtl ? 'rtl' : 'ltr';
+      document.getElementById('currentLangLabel').textContent = langObj.code.toUpperCase();
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.textContent = t(el.getAttribute('data-i18n'));
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        el.placeholder = t(el.getAttribute('data-i18n-placeholder'));
+      });
+
+      renderCategories();
+      renderProducts();
+      renderCart();
+      renderFavs();
+      renderOrders();
+      renderPaymentInfo();
+      resetAiWelcomeIfFresh();
+    }
+
+    function openLangModal() {
+      const grid = document.getElementById('langGrid');
+      grid.innerHTML = LANGUAGES.map(l => `
+        <button class="btn ${state.lang === l.code ? 'primary' : 'ghost'}" onclick="selectLang('${l.code}')">
+          ${escapeHtml(l.label)} (${l.code.toUpperCase()})
+        </button>
+      `).join('');
+      document.getElementById('langModal').classList.add('open');
+    }
+
+    function selectLang(code) {
+      if (!LANGUAGES.some(l => l.code === code)) return;
+      state.lang = code;
+      saveState();
+      applyLanguage();
+      closeModal('langModal');
+      showToast(`${code.toUpperCase()}`);
+    }
+
+    function switchTab(tab) {
+      ['shop', 'upload', 'favs', 'cart', 'orders'].forEach(name => {
+        document.getElementById(`tab-${name}`).classList.toggle('hidden', name !== tab);
+        const navBtn = document.getElementById(`nav-${name}`);
+        if (navBtn) navBtn.classList.toggle('active', name === tab);
+      });
+      if (tab === 'upload') populateSellerInputs();
+      if (tab === 'cart') { renderCart(); renderPaymentInfo(); }
+      if (tab === 'favs') renderFavs();
+      if (tab === 'orders') renderOrders();
+    }
+
+    function renderCategories() {
+      const wrap = document.getElementById('categoryChips');
+      wrap.innerHTML = CATEGORIES.map(c => `
+        <button class="cat-chip ${state.category === c.key ? 'active' : ''}" onclick="setCategory('${c.key}')">${escapeHtml(t(c.i18n))}</button>
+      `).join('');
+    }
+
+    function setCategory(cat) {
+      state.category = cat;
+      saveState();
+      renderCategories();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const filtered = state.products.filter(p => {
+        const matchCat = state.category === 'Tümü' || p.category === state.category;
+        const matchText = !q || p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      const grid = document.getElementById('productGrid');
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center">${escapeHtml(t('noProducts'))}</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const isFav = state.favs.includes(p.id);
+        return `
+          <article class="card">
+            <div class="card-img-wrap">
+              <img src="${p.img}" alt="${escapeHtml(p.title)}" />
+              ${Number(p.stock) <= 1 ? `<span class="badge-stock">${escapeHtml(t('lastOne'))}</span>` : ''}
+              <button class="fav-btn" onclick="toggleFav('${p.id}')">${isFav ? '❤️' : '🤍'}</button>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">${escapeHtml(p.title)}</h3>
+              <p class="card-desc">${escapeHtml(p.desc)}</p>
+              <div class="card-price">${formatPrice(p.priceEur)}</div>
+              <div class="card-actions">
+                <button class="btn primary sm" onclick="addToCart('${p.id}')">${escapeHtml(t('addToCart'))}</button>
+                <button class="btn warn sm" onclick="openOfferModal('${p.id}')" title="Offer">💬</button>
+                <button class="btn ghost sm" onclick="shareProduct('${p.id}')" title="Share">📤</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleFav(id) {
+      if (state.favs.includes(id)) state.favs = state.favs.filter(x => x !== id);
+      else state.favs.push(id);
+      saveState();
+      renderProducts();
+      renderFavs();
+    }
+
+    function renderFavs() {
+      const favProducts = state.products.filter(p => state.favs.includes(p.id));
+      const el = document.getElementById('favList');
+      if (!favProducts.length) {
+        el.innerHTML = `<p style="color:var(--muted);grid-column:1/-1">${escapeHtml(t('emptyFavs'))}</p>`;
+        return;
+      }
+      el.innerHTML = favProducts.map(p => `
+        <article class="card">
+          <div class="card-img-wrap">
+            <img src="${p.img}" alt="${escapeHtml(p.title)}" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">${escapeHtml(p.title)}</h3>
+            <div class="card-price">${formatPrice(p.priceEur)}</div>
+            <button class="btn primary sm" onclick="addToCart('${p.id}')">${escapeHtml(t('addToCart'))}</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function addToCart(id) {
+      const prod = state.products.find(p => p.id === id);
+      if (!prod || Number(prod.stock) <= 0) {
+        showToast('0');
+        return;
+      }
+      const existing = state.cart.find(item => item.id === id);
+      const currentQty = existing ? existing.qty : 0;
+      if (currentQty + 1 > Number(prod.stock)) {
+        showToast('Max');
+        return;
+      }
+      if (existing) existing.qty += 1;
+      else state.cart.push({ id, qty: 1 });
+      saveState();
+      updateCartBadge();
+      renderCart();
+      showToast('✓');
+    }
+
+    function updateCartBadge() {
+      const totalQty = state.cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cartBadge').textContent = totalQty;
+    }
+
+    function renderCart() {
+      updateCartBadge();
+      const wrap = document.getElementById('cartItems');
+      if (!state.cart.length) {
+        wrap.innerHTML = `<p style="color:var(--muted)">${escapeHtml(t('emptyCart'))}</p>`;
+        document.getElementById('cartSummary').textContent = '';
+        return;
+      }
+
+      let subtotalEur = 0;
+      wrap.innerHTML = state.cart.map(item => {
+        const p = state.products.find(x => x.id === item.id);
+        if (!p) return '';
+        subtotalEur += Number(p.priceEur) * item.qty;
+        return `
+          <div class="cart-item">
+            <img src="${p.img}" alt="${escapeHtml(p.title)}" />
+            <div style="flex:1">
+              <div style="font-weight:700;font-size:14px">${escapeHtml(p.title)}</div>
+              <div style="font-size:13px;color:var(--muted)">${formatPrice(p.priceEur)} x ${item.qty}</div>
+            </div>
+            <button class="btn sm ghost" onclick="changeQty('${p.id}', -1)">-</button>
+            <button class="btn sm ghost" onclick="changeQty('${p.id}', 1)">+</button>
+          </div>
+        `;
+      }).join('');
+
+      const discount = state.couponApplied ? subtotalEur * 0.10 : 0;
+      const totalEur = Math.max(0, subtotalEur - discount);
+      document.getElementById('cartSummary').innerHTML = `
+        <div>${escapeHtml(t('subtotal'))}: ${formatPrice(subtotalEur)}</div>
+        ${state.couponApplied ? `<div style="color:var(--accent)">${escapeHtml(t('discount10'))}: -${formatPrice(discount)}</div>` : ''}
+        <div style="font-size:17px;margin-top:4px">${escapeHtml(t('totalLabel'))}: ${formatPrice(totalEur)}</div>
+      `;
+    }
+
+    function changeQty(id, delta) {
+      const item = state.cart.find(x => x.id === id);
+      const p = state.products.find(x => x.id === id);
+      if (!item || !p) return;
+      const next = item.qty + delta;
+      if (next <= 0) state.cart = state.cart.filter(x => x.id !== id);
+      else if (next <= Number(p.stock)) item.qty = next;
+      saveState();
+      renderCart();
+    }
+
+    function applyCoupon() {
+      const code = (document.getElementById('couponInput').value || '').trim().toUpperCase();
+      const target = (state.seller.coupon || 'WERK10').toUpperCase();
+      if (code && code === target) {
+        state.couponApplied = true;
+        saveState();
+        renderCart();
+        showToast('10% ✓');
+      } else {
+        showToast('!');
+      }
+    }
+
+    function renderPaymentInfo() {
+      const method = document.getElementById('paymentMethod').value;
+      const box = document.getElementById('paymentInfoBox');
+      let val = state.seller.iban;
+      let label = 'IBAN';
+      if (method === 'Payoneer') { val = state.seller.payoneer; label = 'Payoneer'; }
+      else if (method === 'PayPal') { val = state.seller.paypal; label = 'PayPal'; }
+      box.innerHTML = `<strong>${escapeHtml(label)}:</strong> <span>${escapeHtml(val)}</span> <button type="button" class="btn sm ghost" onclick="copyText(${JSON.stringify(val)})">${escapeHtml(t('copyBtn'))}</button>`;
+    }
+
+    function copyText(txt) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(String(txt)).catch(() => {});
+      }
+      showToast(t('copiedToast'));
+    }
+
+    function fetchGpsLocation() {
+      if (!navigator.geolocation) {
+        showToast('GPS');
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          const lat = Number(pos.coords.latitude).toFixed(6);
+          const lon = Number(pos.coords.longitude).toFixed(6);
+          const mapLink = `https://maps.google.com/?q=${lat},${lon}`;
+          const ta = document.getElementById('custAddress');
+          ta.value = `${ta.value ? ta.value + '\n' : ''}GPS: ${mapLink}`;
+          showToast('GPS ✓');
+        },
+        () => showToast('GPS'),
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    }
+
+    function handleReceiptUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file || !file.type.startsWith('image/')) return;
+      compressImageFile(file, 600, dataUrl => {
+        tempReceiptImg = dataUrl;
+        document.getElementById('receiptStatus').textContent = t('receiptAdded');
+      });
+    }
+
+    function completeOrder(sendWa) {
+      if (!state.cart.length) {
+        showToast(t('emptyCart'));
+        return;
+      }
+      const name = document.getElementById('custName').value.trim().slice(0, 100);
+      const address = document.getElementById('custAddress').value.trim().slice(0, 400);
+      if (!name || !address) {
+        showToast('!');
+        return;
+      }
+
+      let subtotalEur = 0;
+      const itemsText = state.cart.map(item => {
+        const p = state.products.find(x => x.id === item.id);
+        if (!p) return '';
+        const qty = Math.min(item.qty, Number(p.stock || 0));
+        if (qty <= 0) return '';
+        p.stock = Math.max(0, Number(p.stock) - qty);
+        subtotalEur += Number(p.priceEur) * qty;
+        return `- ${p.title} x${qty} (${formatPrice(p.priceEur * qty)})`;
+      }).filter(Boolean).join('\n');
+
+      if (!itemsText) {
+        showToast('0');
+        return;
+      }
+
+      const totalEur = state.couponApplied ? subtotalEur * 0.9 : subtotalEur;
+      const delivery = document.getElementById('deliveryMethod').value === 'pickup' ? t('deliveryPickup') : t('deliveryCargo');
+      const payment = document.getElementById('paymentMethod').value;
+      const ref = document.getElementById('payRef').value.trim().slice(0, 80) || '-';
+
+      const order = {
+        id: 'ORD-' + Date.now().toString().slice(-5),
+        date: new Date().toLocaleString(),
+        name,
+        address,
+        delivery,
+        payment,
+        ref,
+        totalFormatted: formatPrice(totalEur),
+        summary: itemsText
+      };
+
+      state.orders.unshift(order);
+      state.cart = [];
+      state.couponApplied = false;
+      tempReceiptImg = '';
+      document.getElementById('receiptStatus').textContent = '';
+      document.getElementById('payRef').value = '';
+      saveState();
+      renderProducts();
+      renderCart();
+      renderOrders();
+      switchTab('orders');
+
+      if (sendWa) {
+        const waPhone = sanitizePhone(state.seller.whatsapp);
+        if (waPhone) {
+          const msg = `Kavlak Werk — ${order.id}\n${name}\n${delivery}\n${payment} (${ref})\n${order.totalFormatted}\n${itemsText}\n${address}`;
+          window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        }
+      }
+      showToast('✓');
+    }
+
+    function renderOrders() {
+      const el = document.getElementById('ordersList');
+      if (!state.orders.length) {
+        el.innerHTML = `<p style="color:var(--muted)">${escapeHtml(t('emptyOrders'))}</p>`;
+        return;
+      }
+      el.innerHTML = state.orders.map(o => `
+        <div class="panel" style="margin-bottom:10px">
+          <div style="display:flex;justify-content:space-between;font-weight:800">
+            <span>${escapeHtml(o.id)}</span>
+            <span>${escapeHtml(o.totalFormatted)}</span>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:6px">${escapeHtml(o.date)} • ${escapeHtml(o.payment)} • ${escapeHtml(o.delivery)}</div>
+          <pre style="white-space:pre-wrap;font-family:inherit;font-size:13px;margin:0">${escapeHtml(o.summary)}</pre>
+          <div style="font-size:12px;margin-top:6px">${escapeHtml(o.address)}</div>
+        </div>
+      `).join('');
+    }
+
+    function handleImageUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file || !file.type.startsWith('image/')) return;
+      compressImageFile(file, 720, dataUrl => {
+        tempUploadImg = dataUrl;
+        document.getElementById('uploadPreviewBox').innerHTML = `<img src="${dataUrl}" alt="Preview" />`;
+      });
+    }
+
+    function compressImageFile(file, maxSize, callback) {
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          let w = img.width;
+          let h = img.height;
+          if (w > h && w > maxSize) { h = Math.round((h * maxSize) / w); w = maxSize; }
+          else if (h > maxSize) { w = Math.round((w * maxSize) / h); h = maxSize; }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL('image/jpeg', 0.78));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function aiSuggestCategoryAndPrice() {
+      const title = (document.getElementById('upTitle').value || '').toLowerCase();
+      let cat = 'SPS & Automatisierung';
+      let price = 120;
+      if (/netzteil|psu|schütz|kontaktör|şalter|schalter|24v|strom/.test(title)) { cat = 'Schalt & Stromversorgung'; price = 55; }
+      else if (/sensor|relais|röle|induktiv|optik|näherung/.test(title)) { cat = 'Sensoren & Relais'; price = 28; }
+      else if (/kablo|kabel|klemme|pano|schaltschrank|hutschiene/.test(title)) { cat = 'Kabel & Schaltschrank'; price = 35; }
+
+      document.getElementById('upCategory').value = cat;
+      if (!document.getElementById('upPrice').value) document.getElementById('upPrice').value = price;
+      showToast(`${price}€`);
+    }
+
+    function aiWriteDescription() {
+      const title = document.getElementById('upTitle').value.trim().slice(0, 120) || 'Automatisierungsteil';
+      const price = document.getElementById('upPrice').value.trim();
+      const cat = document.getElementById('upCategory').value;
+      document.getElementById('upDesc').value = `Kavlak Werk — ${title} (${cat})${price ? ' — ' + price + ' €' : ''}`;
+      showToast('✓');
+    }
+
+    function startVoiceDictation(targetId) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return;
+      const rec = new SR();
+      rec.lang = state.lang === 'tr' ? 'tr-TR' : state.lang === 'en' ? 'en-US' : 'de-DE';
+      rec.onresult = e => {
+        const spoken = e.results[0][0].transcript;
+        const el = document.getElementById(targetId);
+        el.value = (el.value ? el.value + ' ' : '') + spoken;
+        if (targetId === 'searchInput') renderProducts();
+      };
+      rec.start();
+    }
+
+    function startVoiceSearch() {
+      startVoiceDictation('searchInput');
+    }
+
+    function publishProduct() {
+      const title = document.getElementById('upTitle').value.trim().slice(0, 120);
+      const priceEur = Number(document.getElementById('upPrice').value);
+      const stock = Math.max(1, Math.min(10000, Math.floor(Number(document.getElementById('upStock').value || 1))));
+      const category = document.getElementById('upCategory').value;
+      const desc = document.getElementById('upDesc').value.trim().slice(0, 600) || title;
+
+      if (!title || !Number.isFinite(priceEur) || priceEur <= 0 || priceEur > 1000000) {
+        showToast('!');
+        return;
+      }
+
+      const newProd = {
+        id: 'p-' + Date.now(),
+        title,
+        priceEur,
+        stock,
+        category: CATEGORIES.some(c => c.key === category && c.key !== 'Tümü') ? category : 'SPS & Automatisierung',
+        desc,
+        img: isSafeImageSrc(tempUploadImg) ? tempUploadImg : createPlaceholderSvg(title, '#0f62fe')
+      };
+
+      state.products.unshift(newProd);
+      saveState();
+
+      tempUploadImg = '';
+      document.getElementById('upTitle').value = '';
+      document.getElementById('upPrice').value = '';
+      document.getElementById('upStock').value = '1';
+      document.getElementById('upDesc').value = '';
+      document.getElementById('uploadPreviewBox').innerHTML = `<span style="font-size:13px;color:var(--muted)">${escapeHtml(t('noPhotoYet'))}</span>`;
+
+      renderProducts();
+      switchTab('shop');
+      showToast('✓');
+    }
+
+    function populateSellerInputs() {
+      document.getElementById('setIban').value = state.seller.iban || '';
+      document.getElementById('setPayoneer').value = state.seller.payoneer || '';
+      document.getElementById('setPayPal').value = state.seller.paypal || '';
+      document.getElementById('setWhatsapp').value = state.seller.whatsapp || '';
+      document.getElementById('setCoupon').value = state.seller.coupon || '';
+    }
+
+    function saveSellerSettings() {
+      state.seller = {
+        iban: document.getElementById('setIban').value.trim().slice(0, 64),
+        payoneer: document.getElementById('setPayoneer').value.trim().slice(0, 120),
+        paypal: document.getElementById('setPayPal').value.trim().slice(0, 120),
+        whatsapp: sanitizePhone(document.getElementById('setWhatsapp').value) || DEFAULT_STATE.seller.whatsapp,
+        coupon: (document.getElementById('setCoupon').value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '') || 'WERK10').slice(0, 25)
+      };
+      saveState();
+      renderPaymentInfo();
+      showToast('✓');
+    }
+
+    function openOfferModal(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      activeOfferProduct = p;
+      document.getElementById('offerProductName').textContent = `${p.title} (${formatPrice(p.priceEur)})`;
+      document.getElementById('offerAmount').value = Math.max(1, Number((p.priceEur * 0.9).toFixed(2)));
+      document.getElementById('offerModal').classList.add('open');
+    }
+
+    function sendOfferWhatsapp() {
+      if (!activeOfferProduct) return;
+      const amt = Math.max(0.5, Number(document.getElementById('offerAmount').value || 0));
+      const phone = sanitizePhone(state.seller.whatsapp);
+      if (!phone) return;
+      const text = `Kavlak Werk — ${activeOfferProduct.title} -> ${amt} €`;
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+      closeModal('offerModal');
+    }
+
+    function shareProduct(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      const info = `Kavlak Werk: ${p.title} — ${formatPrice(p.priceEur)} | ${p.desc}`;
+      if (navigator.share) navigator.share({ title: p.title, text: info }).catch(() => {});
+      else copyText(info);
+    }
+
+    function resetAiWelcomeIfFresh() {
+      const log = document.getElementById('aiChatLog');
+      if (!aiInitialized) {
+        log.innerHTML = '';
+        const div = document.createElement('div');
+        div.className = 'msg bot';
+        div.textContent = t('aiWelcome');
+        log.appendChild(div);
+        aiInitialized = true;
+      }
+    }
+
+    function openAiModal() {
+      resetAiWelcomeIfFresh();
+      document.getElementById('aiModal').classList.add('open');
+    }
+
+    function findMatchingProducts(queryLower) {
+      const stopWords = new Set(['ne', 'kadar', 'kaç', 'para', 'fiyatı', 'fiyat', 'var', 'mı', 'mu', 'mü', 'mi', 'nedir', 'was', 'kostet', 'preis', 'wie', 'viel', 'how', 'much', 'is', 'the', 'price', 'of']);
+      const tokens = queryLower
+        .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+        .split(/\s+/)
+        .filter(w => w.length >= 2 && !stopWords.has(w));
+
+      if (!tokens.length) return [];
+
+      return state.products.filter(p => {
+        const hay = `${p.title} ${p.category} ${p.desc}`.toLowerCase();
+        return tokens.some(tok => hay.includes(tok));
+      });
+    }
+
+    function buildSmartAiReply(rawQuestion) {
+      const q = rawQuestion.toLowerCase().trim();
+      const matched = findMatchingProducts(q);
+
+      if (matched.length > 0) {
+        return matched.slice(0, 3).map(p => `${p.title}: ${formatPrice(p.priceEur)} (${p.stock})`).join('\n');
+      }
+
+      if (/iban|havale|eft|payoneer|paypal|ödeme|zahlung|payment/.test(q)) {
+        return `IBAN: ${state.seller.iban}\nPayoneer: ${state.seller.payoneer}\nPayPal: ${state.seller.paypal}`;
+      }
+
+      if (/konum|gps|teslim|kargo|elden|versand|abholung|delivery|shipping/.test(q)) {
+        return `${t('deliveryCargo')} / ${t('deliveryPickup')} — GPS: ${t('getGps')}`;
+      }
+
+      if (/indirim|kupon|rabatt|discount|coupon/.test(q)) {
+        return `${state.seller.coupon} (-10%)`;
+      }
+
+      const listPreview = state.products.slice(0, 4).map(p => `${p.title}: ${formatPrice(p.priceEur)}`).join('\n');
+      return `${t('aiWelcome')}\n\n${listPreview}`;
+    }
+
+    function askAiAssistant() {
+      const inp = document.getElementById('aiQuestionInput');
+      const q = inp.value.trim().slice(0, 250);
+      if (!q) return;
+
+      const log = document.getElementById('aiChatLog');
+      const userMsg = document.createElement('div');
+      userMsg.className = 'msg user';
+      userMsg.textContent = q;
+      log.appendChild(userMsg);
+      inp.value = '';
+
+      const botMsg = document.createElement('div');
+      botMsg.className = 'msg bot';
+      botMsg.textContent = buildSmartAiReply(q);
+      log.appendChild(botMsg);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function closeModalOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    document.getElementById('currencySelect').value = state.currency;
+    document.getElementById('currencySelect').addEventListener('change', e => {
+      const val = e.target.value;
+      if (!['EUR', 'TRY', 'USD'].includes(val)) return;
+      state.currency = val;
+      saveState();
+      renderProducts();
+      renderFavs();
+      renderCart();
+    });
+
+    applyLanguage();
+    updateCartBadge();
+  </script>
+</body>
+</html>
